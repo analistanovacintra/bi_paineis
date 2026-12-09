@@ -1,0 +1,12 @@
+{
+  "name": "bi-paineis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painéis de BI (HTML) da Nova Cintra abertos pelo portal nc-acesso",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

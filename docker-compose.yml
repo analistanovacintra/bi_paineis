@@ -1,0 +1,22 @@
+# bi-paineis no CasaOS. Copiar para /DATA/AppData/bi-paineis/ junto com o .env
+# Uso: docker compose pull && docker compose up -d
+name: bi-paineis
+
+services:
+  bi-paineis:
+    image: ghcr.io/analistanovacintra/bi_paineis:latest
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # Pasta dos painéis, só leitura: todo .html salvo aqui aparece no app
+      - "/DATA/AppData/Fontes/15 - BI Paineis/BI - Paineis:/paineis:ro"
+    networks:
+      default: {}
+      nova-cintra:
+        aliases: [bi-paineis]   # Endereço interno no nc-acesso: http://bi-paineis:3050
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+networks:
+  nova-cintra:
+    external: true
